@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galeri Foto dan Video SMK Negeri 6 Yogyakarta — Dokumentasi visual kegiatan siswa, fasilitas sekolah, karya kejuruan, dan konten multimedia resmi.">
+    <title>Galeri Foto &amp; Video — SMKN 6 Yogyakarta</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div id="topbar-slot"></div>
+    <div id="header-slot"></div>
+
+    <section class="page-banner">
+        <div class="page-banner__inner">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Beranda</a> <span>/</span> <span>Fitur</span> <span>/</span> <span>Galeri Foto &amp; Video</span>
+            </nav>
+            <h1>Galeri Foto &amp; Video</h1>
+            <p>Dokumentasi ragam aktivitas, lingkungan kampus hijau, fasilitas praktik industri, karya kreatif siswa, serta sajian video resmi SMK Negeri 6 Yogyakarta.</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <!-- FILTER TAB UTAMA -->
+        <section class="program-detail-section" style="padding-bottom: 20px;">
+            <div class="section-container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Dokumentasi Multimedia</span>
+                    <h2 class="section-title">Eksplorasi Galeri Sekolah</h2>
+                </div>
+
+                <div class="filter-tabs reveal">
+                    <button class="filter-tab active" data-filter="all">Semua Koleksi</button>
+                    <button class="filter-tab" data-filter="kegiatan">Kegiatan Siswa</button>
+                    <button class="filter-tab" data-filter="fasilitas">Fasilitas &amp; Kampus</button>
+                    <button class="filter-tab" data-filter="karya">Karya &amp; Produk Siswa</button>
+                    <button class="filter-tab" data-filter="kejuruan">Kompetensi Keahlian</button>
+                    <button class="filter-tab" data-filter="video">Video YouTube</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKSI GALERI FOTO -->
+        <section class="mitra-section" id="foto" style="padding-top: 10px;">
+            <div class="section-container">
+                <div class="section-head reveal" id="fotoHead">
+                    <span class="eyebrow">Album Foto</span>
+                    <h2 class="section-title">Dokumentasi Foto Sekolah</h2>
+                </div>
+                <p>Galeri foto SMKN 6 Yogyakarta menyajikan dokumentasi visual dari berbagai aspek kehidupan sekolah, termasuk kegiatan siswa di dalam dan luar kelas, fasilitas pembelajaran dan praktik, serta hasil karya kreatif siswa dari setiap program keahlian. Setiap foto dalam galeri ini merekam momen-momen yang mencerminkan semangat belajar, kreativitas, dan prestasi warga sekolah SMKN 6 Yogyakarta.</p>
+                <div class="gallery-grid" id="mainGalleryGrid"></div>
+            </div>
+        </section>
+
+        <!-- SEKSI VIDEO SEKOLAH -->
+        <section class="berita-section" id="video" style="padding-top: 50px;">
+            <div class="section-container">
+                <div class="section-head reveal" id="videoHead">
+                    <span class="eyebrow">Kanal YouTube</span>
+                    <h2 class="section-title">Video Kegiatan &amp; Podcast Resmi</h2>
+                </div>
+                <p>Melalui kanal YouTube resmi, SMKN 6 Yogyakarta menyajikan berbagai jenis konten video yang membantu memahami proses pembelajaran, prestasi siswa, dan profil program keahlian. Video-video ini dibuat dengan kualitas baik untuk memberikan gambaran yang jelas tentang apa yang terjadi di lingkungan sekolah sehari-hari serta pencapaian yang telah diraih oleh siswa dan guru.</p>
+                <div class="video-grid" id="mainVideoGrid"></div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="program-cta">
+            <div class="section-container">
+                <h2>Ingin Melihat Lebih Dekat Kegiatan Siswa?</h2>
+                <p>Ikuti akun media sosial resmi kami untuk pembaruan kegiatan harian, prestasi siswa, dan informasi pendaftaran peserta didik baru.</p>
+                <div class="cta-buttons">
+                    <a href="https://www.instagram.com/smkn6yogyakarta" target="_blank" rel="noopener" class="btn btn-primary">Instagram @smkn6yogyakarta</a>
+                    <a href="https://youtube.com/@smkn6yogyakartaofficial" target="_blank" rel="noopener" class="btn btn-secondary">YouTube SMKN 6 Yogyakarta</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-slot"></div>
+
+    <script src="../js/layout.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('topbar-slot').innerHTML = SMKN6.topbar();
+        document.getElementById('header-slot').innerHTML = SMKN6.header('fitur');
+        document.getElementById('footer-slot').innerHTML = SMKN6.footer();
+
+        // Render awal semua foto & video
+        SMKN6.renderGallery('mainGalleryGrid');
+        SMKN6.renderVideos('mainVideoGrid');
+
+        // Filter tabs logic
+        var fotoSec = document.getElementById('foto');
+        var videoSec = document.getElementById('video');
+
+        document.querySelectorAll('.filter-tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(function(t) { t.classList.remove('active'); });
+                tab.classList.add('active');
+                var cat = tab.dataset.filter;
+
+                if (cat === 'video') {
+                    fotoSec.style.display = 'none';
+                    videoSec.style.display = 'block';
+                    SMKN6.renderVideos('mainVideoGrid');
+                } else if (cat === 'all') {
+                    fotoSec.style.display = 'block';
+                    videoSec.style.display = 'block';
+                    SMKN6.renderGallery('mainGalleryGrid');
+                    SMKN6.renderVideos('mainVideoGrid');
+                } else {
+                    fotoSec.style.display = 'block';
+                    videoSec.style.display = 'none';
+                    SMKN6.renderGallery('mainGalleryGrid', null, cat);
+                }
+
+                // Inisialisasi ulang lightbox setelah render
+                if (window.initLightbox) {
+                    window.initLightbox();
+                }
+            });
+        });
+
+        // Tangani hash di URL misal #video atau #foto
+        if (window.location.hash === '#video') {
+            var vTab = document.querySelector('[data-filter="video"]');
+            if (vTab) vTab.click();
+        } else if (window.location.hash === '#foto') {
+            var fTab = document.querySelector('[data-filter="all"]');
+            if (fTab) fTab.click();
+        }
+    </script>
+</body>
+</html>

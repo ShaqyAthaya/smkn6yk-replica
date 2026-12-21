@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pendataan Lulusan SMK Negeri 6 Yogyakarta — Tracer study alumni: bekerja, kuliah, dan wirausaha.">
+    <title>Pendataan Lulusan — SMKN 6 Yogyakarta</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div id="topbar-slot"></div>
+    <div id="header-slot"></div>
+
+    <section class="page-banner">
+        <div class="page-banner__inner">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Beranda</a> <span>/</span> <span>Lulusan</span> <span>/</span> <span>Pendataan Lulusan</span>
+            </nav>
+            <h1>Pendataan Lulusan</h1>
+            <p>Tracer study alumni SMKN 6 Yogyakarta: kabar, karier, dan testimoni untuk adik kelas.</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <!-- FORMULIR -->
+        <section class="program-detail-section">
+            <div class="section-container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Tracer Study</span>
+                    <h2 class="section-title">Formulir Pendataan Alumni</h2>
+                </div>
+                <p style="text-align:center; max-width:640px; margin:0 auto 28px;">Alumni yang terhormat, mohon luangkan waktu mengisi formulir berikut. Data digunakan BKK untuk pemetaan keterserapan lulusan dan info lowongan lanjutan.</p>
+                <div class="form-card reveal">
+                    <div class="form-success" id="formSuccess">Terima kasih! Data Anda telah tercatat. Sukses selalu untuk karier Anda. 🎉</div>
+                    <form id="tracerForm" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fNama">Nama Lengkap <span class="req">*</span></label>
+                                <input type="text" id="fNama" name="nama" placeholder="cth: Dewi Lestari" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fTahun">Tahun Lulus <span class="req">*</span></label>
+                                <select id="fTahun" name="tahun" required>
+                                    <option value="">— Pilih tahun —</option>
+                                    <option>2026</option>
+                                    <option>2025</option>
+                                    <option>2024</option>
+                                    <option>2023</option>
+                                    <option>2022</option>
+                                    <option>2021</option>
+                                    <option>2020 atau sebelumnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="fJurusan">Program Keahlian <span class="req">*</span></label>
+                                <select id="fJurusan" name="jurusan" required>
+                                    <option value="">— Pilih program —</option>
+                                    <option>Usaha Perjalanan Wisata</option>
+                                    <option>Perhotelan</option>
+                                    <option>Kuliner</option>
+                                    <option>Tata Kecantikan Rambut dan Kulit</option>
+                                    <option>Tata Busana</option>
+                                    <option>SPA &amp; Beauty Therapy</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="fStatus">Status Saat Ini <span class="req">*</span></label>
+                                <select id="fStatus" name="status" required>
+                                    <option value="">— Pilih status —</option>
+                                    <option>Bekerja</option>
+                                    <option>Melanjutkan Kuliah</option>
+                                    <option>Wirausaha</option>
+                                    <option>Mencari Kerja</option>
+                                </select>
+                            </div>
+                            <div class="form-group full">
+                                <label for="fInstansi">Perusahaan / Kampus / Usaha</label>
+                                <input type="text" id="fInstansi" name="instansi" placeholder="cth: Edotel Kenari / UNY / Dapur Dewi Catering">
+                            </div>
+                            <div class="form-group full">
+                                <label for="fPesan">Testimoni / Pesan untuk Adik Kelas</label>
+                                <textarea id="fPesan" name="pesan" placeholder="Bagikan pengalaman dan tips suksesmu..."></textarea>
+                            </div>
+                        </div>
+                        <div style="text-align:center; margin-top:22px;">
+                            <button type="submit" class="btn btn-primary">Kirim Data 📨</button>
+                        </div>
+                        <p class="form-note">Demo statis: data tersimpan di peramban Anda (localStorage), bukan ke server sekolah.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONI -->
+        <section class="career-section">
+            <div class="section-container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Cerita Alumni</span>
+                    <h2 class="section-title">Testimoni Lulusan</h2>
+                </div>
+                <div class="testimoni-grid" id="testimoniGrid">
+                    <div class="testimoni-card reveal">
+                        <blockquote>"Praktik langsung di Edotel Kenari membuat saya siap kerja. Sebulan setelah lulus saya diterima sebagai Front Office di hotel bintang empat."</blockquote>
+                        <div class="testimoni-name">Anisa Rahma</div>
+                        <div class="testimoni-meta">Perhotelan • Lulusan 2023 • Bekerja</div>
+                    </div>
+                    <div class="testimoni-card reveal" data-delay="1">
+                        <blockquote>"Ilmu pastry dari SMKN 6 jadi modal usaha saya. Sekarang saya punya toko kue online dengan 5 karyawan."</blockquote>
+                        <div class="testimoni-name">Bagas Pratama</div>
+                        <div class="testimoni-meta">Kuliner • Lulusan 2021 • Wirausaha</div>
+                    </div>
+                    <div class="testimoni-card reveal" data-delay="2">
+                        <blockquote>"Sertifikat BNSP sangat membantu. Saya melanjutkan ke politeknik pariwisata lewat jalur prestasi."</blockquote>
+                        <div class="testimoni-name">Citra Ayu</div>
+                        <div class="testimoni-meta">Usaha Perjalanan Wisata • Lulusan 2024 • Kuliah</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="program-cta">
+            <div class="section-container">
+                <h2>Butuh Surat Keterangan Lulus / Legalisir?</h2>
+                <p>Hubungi Sub Bagian Tata Usaha SMKN 6 Yogyakarta pada jam operasional dengan membawa ijazah asli dan fotokopi.</p>
+                <div class="cta-buttons">
+                    <a href="bkk.html" class="btn btn-primary">Kembali ke BKK</a>
+                    <a href="../index.html" class="btn btn-secondary">Kembali ke Beranda</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-slot"></div>
+
+    <script src="../js/layout.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('topbar-slot').innerHTML = SMKN6.topbar();
+        document.getElementById('header-slot').innerHTML = SMKN6.header('lulusan');
+        document.getElementById('footer-slot').innerHTML = SMKN6.footer();
+
+        (function () {
+            var KEY = 'smkn6_tracer_entries';
+            var form = document.getElementById('tracerForm');
+            var success = document.getElementById('formSuccess');
+            var grid = document.getElementById('testimoniGrid');
+
+            function load() {
+                try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                catch (e) { return []; }
+            }
+            function save(list) {
+                try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+            }
+            function esc(s) {
+                return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+            function card(e) {
+                var div = document.createElement('div');
+                div.className = 'testimoni-card';
+                div.innerHTML = '<blockquote>"' + esc(e.pesan || 'Terima kasih SMKN 6 Yogyakarta!') + '"</blockquote>' +
+                    '<div class="testimoni-name">' + esc(e.nama) + '</div>' +
+                    '<div class="testimoni-meta">' + esc(e.jurusan) + ' • Lulusan ' + esc(e.tahun) + ' • ' + esc(e.status) +
+                    (e.instansi ? ' — ' + esc(e.instansi) : '') + '</div>';
+                return div;
+            }
+            load().forEach(function (e) { grid.appendChild(card(e)); });
+
+            form.addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                var nama = document.getElementById('fNama').value.trim();
+                var tahun = document.getElementById('fTahun').value;
+                var jurusan = document.getElementById('fJurusan').value;
+                var status = document.getElementById('fStatus').value;
+                if (!nama || !tahun || !jurusan || !status) {
+                    success.textContent = 'Mohon lengkapi kolom bertanda bintang (*) terlebih dahulu.';
+                    success.classList.add('show');
+                    return;
+                }
+                var entry = {
+                    nama: nama, tahun: tahun, jurusan: jurusan, status: status,
+                    instansi: document.getElementById('fInstansi').value.trim(),
+                    pesan: document.getElementById('fPesan').value.trim()
+                };
+                var list = load(); list.unshift(entry); save(list);
+                grid.insertBefore(card(entry), grid.firstChild);
+                form.reset();
+                success.textContent = 'Terima kasih, ' + entry.nama + '! Data Anda telah tercatat. 🎉';
+                success.classList.add('show');
+                success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(function () { success.classList.remove('show'); }, 6000);
+            });
+        })();
+    </script>
+</body>
+</html>
